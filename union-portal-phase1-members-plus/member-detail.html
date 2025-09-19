@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Member Detail • Union Portal</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head><body>
+<div class="container">
+<div class="top">
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+    <h1 class="h h1" style="margin:0">GORD R ALLEN</h1>
+    <span class="badge status">Status: AC</span>
+    <span class="badge duty">Duty: SM</span>
+    <span class="badge class">Class: BT</span>
+  </div>
+  <div class="header-actions">
+    <a class="btn" href="members-list.html">Back to List</a>
+    <a class="btn" href="#">Assign Employer</a>
+    <a class="btn" href="#">Record Payment</a>
+    <a class="btn primary" href="#">+ Add Note</a>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar card">
+    <h3 class="h3">Quick Info</h3>
+    <div class="kv">
+      <div class="k">IA #</div><div>000872549</div>
+      <div class="k">Email</div><div>gord@example.com</div>
+      <div class="k">Phone</div><div>(905) 555-1212</div>
+      <div class="k">City</div><div>Toronto, ON</div>
+    </div>
+    <h3 class="h3">Flags</h3>
+    <div class="chips"><span class="chip">Contributing</span><span class="chip">Travel Permit</span></div>
+    <div class="h3" style="margin-top:10px;color:#8ab4ff">Phase 1</div>
+    <div class="rule">Detail screen sets field density + tab patterns.</div>
+  </aside>
+
+  <main class="card">
+    <div class="tabs">
+      <div class="tab active" data-tab="profile">Profile</div>
+      <div class="tab" data-tab="employment">Employment</div>
+      <div class="tab" data-tab="credentials">Credentials</div>
+      <div class="tab" data-tab="dues">Dues</div>
+      <div class="tab" data-tab="activity">Activity</div>
+    </div>
+    <div class="tabpanes">
+      <div class="pane active" data-pane="profile">
+        <div class="kv">
+          <div class="k">First / Middle / Last</div><div>GORD R ALLEN</div>
+          <div class="k">Email</div><div>gord@example.com</div>
+          <div class="k">IA Number</div><div>000872549</div>
+          <div class="k">SIN</div><div>***-***-123</div>
+          <div class="k">DOB</div><div>1971-02-03</div>
+          <div class="k">Gender</div><div>M</div>
+          <div class="k">Language</div><div>English</div>
+          <div class="k">Phones</div><div>Home (905) • Mobile (416) • Work (—)</div>
+          <div class="k">Address</div><div>123 Main St, Toronto, ON, CA</div>
+        </div>
+      </div>
+
+      <div class="pane" data-pane="employment">
+        <div class="kv">
+          <div class="k">Current Employer</div><div><a href="#">ABC Roofing</a></div>
+          <div class="k">OCOT # / Expiry</div><div>OC12345 / 2026-04-01</div>
+          <div class="k">C of Q #</div><div>COQ-7788</div>
+          <div class="k">Original Initiation</div><div>1990-12-10</div>
+          <div class="k">Current Initiation</div><div>1990-12-10</div>
+          <div class="k">Classification / Duty / Occupation</div><div>BT • SM • Regular Member</div>
+          <div class="k">Layoff Date</div><div>—</div>
+          <div class="k">Checkboxes</div><div>Contributing • Shop • Tracking Dispatch</div>
+        </div>
+      </div>
+
+      <div class="pane" data-pane="credentials">
+        <div class="kv">
+          <div class="k">Work Awareness</div><div>2024-01-05</div>
+          <div class="k">WHMIS Expiry</div><div>2025-11-01</div>
+          <div class="k">Working at Heights</div><div>2026-05-01</div>
+          <div class="k">Welding Expiry</div><div>2025-12-31</div>
+        </div>
+      </div>
+
+      <div class="pane" data-pane="dues">
+        <div class="kv">
+          <div class="k">Credit Balance</div><div>$0.00</div>
+          <div class="k">Paid-through</div><div>1990-11-30</div>
+          <div class="k">PAD Day</div><div>1st</div>
+          <div class="k">Dues Rate</div><div>Derived from Classification/Duty/Occupation</div>
+        </div>
+        <h3 class="h3">Payment History</h3>
+        <table class="table">
+          <thead><tr><th>Date</th><th>Source</th><th>Amount</th><th>Method</th></tr></thead>
+          <tbody><tr><td>2025-06-01</td><td>Employer</td><td>$120.00</td><td>EFT</td></tr></tbody>
+        </table>
+      </div>
+
+      <div class="pane" data-pane="activity">
+        <ul>
+          <li>2025-06-01 • Payment posted (Employer) $120</li>
+          <li>2025-05-28 • Note added #safety</li>
+          <li>2025-05-01 • Status changed to AC</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <aside class="right-rail card">
+    <h3 class="h3">Notes</h3>
+    <div class="chips"><span class="chip">#safety</span><span class="chip">#remittance</span></div>
+    <div class="note"><textarea rows="6" placeholder="Add a note with #tags…"></textarea></div>
+    <button class="btn primary">Save Note</button>
+    <h3 class="h3">Reminders</h3>
+    <ul style="margin-top:6px">
+      <li>WHMIS due in 140 days</li>
+      <li>Paid-through review in 30 days</li>
+    </ul>
+  </aside>
+</div>
+</div>
+<script src="assets/app.js"></script>
+</body></html>

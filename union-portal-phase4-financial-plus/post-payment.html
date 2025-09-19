@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Post Payment Flow • Union Portal</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head><body>
+<div class="container">
+<div class="card phase-accent">
+  <div class="top">
+    <h1 class="h h1">Post Payment</h1>
+    <a class="btn" href="dues-dashboard.html">Back to Dashboard</a>
+  </div>
+
+  <div class="steps">
+    <div class="step active" data-step="1">1. Source</div>
+    <div class="step" data-step="2">2. Details</div>
+    <div class="step" data-step="3">3. Apply & Confirm</div>
+  </div>
+
+  <div id="wizard">
+    <section data-pane="1">
+      <div class="grid" style="grid-template-columns:1fr 2fr;gap:12px">
+        <div><div class="h3">Source</div>
+          <select id="src">
+            <option value="Member">Member</option>
+            <option value="Employer">Employer</option>
+          </select>
+        </div>
+        <div><div class="h3">Member/Employer</div><input id="srcName" placeholder="Search or enter name…"></div>
+      </div>
+      <p class="note">Tip: Choosing Employer will allow multiple member allocations later.</p>
+    </section>
+
+    <section data-pane="2" style="display:none">
+      <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+        <div><div class="h3">Amount</div><input id="amt" value="120.00"></div>
+        <div><div class="h3">Method</div><select id="method"><option>Cash</option><option>Cheque</option><option>EFT</option><option>PAD</option></select></div>
+        <div><div class="h3">Reference #</div><input id="ref" placeholder="Optional"></div>
+      </div>
+      <div class="h3">Notes</div>
+      <textarea id="notes" rows="4" placeholder="Optional notes…"></textarea>
+      <p class="note">Validation: Amount must be > 0.</p>
+    </section>
+
+    <section data-pane="3" style="display:none">
+      <div class="h3">Apply To</div>
+      <table class="table" id="applyTable"><thead><tr><th>Member</th><th>Amount</th><th>Note</th></tr></thead><tbody>
+        <tr><td contenteditable>GORD R ALLEN</td><td contenteditable>120.00</td><td contenteditable>May dues</td></tr>
+      </tbody></table>
+      <div class="kv" style="margin-top:8px">
+        <div class="k">Total</div><div id="total">$120.00</div>
+      </div>
+      <p class="note">Edit cells to simulate allocation changes. Total is informational.</p>
+    </section>
+  </div>
+
+  <div class="actions">
+    <button class="btn" id="back">Back</button>
+    <button class="btn primary" id="next">Next</button>
+  </div>
+</div>
+<div class="toast"></div>
+
+<script>
+let step=1;
+function showStep(n){
+  step=n;
+  document.querySelectorAll('.step').forEach(el=>el.classList.toggle('active', +el.dataset.step===n));
+  document.querySelectorAll('#wizard [data-pane]').forEach(p=>p.style.display = (+p.dataset.pane===n ? '' : 'none'));
+  document.getElementById('back').disabled = n===1;
+  document.getElementById('next').textContent = n===3 ? 'Post Payment' : 'Next';
+}
+document.getElementById('back').addEventListener('click', ()=>showStep(step-1));
+document.getElementById('next').addEventListener('click', ()=>{
+  if(step===1){
+    if(!document.getElementById('srcName').value.trim()){ toast('Enter a Member/Employer'); return; }
+    showStep(2);
+  } else if(step===2){
+    const amt = parseFloat(document.getElementById('amt').value||0);
+    if(!(amt>0)){ toast('Amount must be greater than 0'); return; }
+    showStep(3);
+    document.getElementById('total').textContent = '$' + amt.toFixed(2);
+    const tbody = document.querySelector('#applyTable tbody');
+    if(document.getElementById('src').value==='Employer'){ tbody.innerHTML = '<tr><td contenteditable>JANE SMITH</td><td contenteditable>60.00</td><td contenteditable>May dues</td></tr><tr><td contenteditable>ALONSO REYES</td><td contenteditable>60.00</td><td contenteditable>May dues</td></tr>'; }
+    else { tbody.innerHTML = '<tr><td contenteditable>'+document.getElementById('srcName').value+'</td><td contenteditable>'+amt.toFixed(2)+'</td><td contenteditable>May dues</td></tr>'; }
+  } else {
+    toast('Payment posted (mock)');
+    setTimeout(()=>location.href='dues-dashboard.html?payment=P-2402', 700);
+  }
+});
+showStep(1);
+</script>
+</div>
+<script src="assets/app.js"></script>
+</body></html>

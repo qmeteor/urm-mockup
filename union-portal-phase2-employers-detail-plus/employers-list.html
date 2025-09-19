@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Employers List • Union Portal</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head><body>
+<div class="container">
+<div class="top">
+  <h1 class="h h1">Employers</h1>
+  <div><a class="btn" href="roadmap.html">Roadmap</a><a class="btn primary" href="#">+ New Employer</a></div>
+</div>
+<main class="card">
+  <table class="table" id="empTable">
+    <thead><tr><th>Name</th><th>Class</th><th>City/Prov</th><th>Contact</th><th>Phone</th><th>Email</th><th>Members</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</main>
+<script>
+const rows=[
+  ['ABC Roofing','Roofing','Toronto, ON','Sam Lee','(416) 555-2222','sam@abcroof.com',5],
+  ['XYZ Sheet','Sheet Metal','Mississauga, ON','Pat Nguyen','(905) 555-3333','pat@xyzsheet.com',2]
+];
+renderTable(document.getElementById('empTable'), rows);
+document.getElementById('empTable').addEventListener('click',(e)=>{if(e.target.closest('tr')) location.href='employer-detail.html';});
+</script>
+</div>
+<script src="assets/app.js"></script>
+</body></html>

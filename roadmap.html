@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unified Visual Roadmap • Union Portal</title>
+<link rel="stylesheet" href="union-portal-phase1-members-plus/assets/styles.css">
+<style>
+/* Roadmap visual polish */
+.lane .h3{display:flex;align-items:center;gap:8px}
+article.card{transition:transform .12s ease, border-color .12s ease, box-shadow .12s ease}
+article.card:hover{transform:translateY(-2px);border-color:#2b3c52;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.btn:hover{filter:brightness(1.08)}
+.pill{padding:3px 6px;border:1px solid var(--line);border-radius:999px;font-size:11px;background:var(--chip);color:var(--muted)}
+.pill.dev{border-color:var(--brand);color:#cfe1ff}
+.title-wrap{display:flex;align-items:center;gap:8px}
+</style>
+</head><body>
+<div class="container">
+<div class="top">
+  <div>
+    <h1 class="h h1">Unified Visual Roadmap — Wireframe Order</h1>
+    <div class="h3" style="margin-top:4px">Click into any mock-up across phases • Filter supported</div>
+  </div>
+  <div class="search"><input id="q" type="search" placeholder="Filter… e.g., members, dispatch, dues"></div>
+</div>
+<div class="grid cols-5" id="lanes"></div>
+<script>
+const phases=[
+  {id:1,title:'Phase 1 — Core Member Workflows',cls:'ph1'},
+  {id:2,title:'Phase 2 — Employer Workflows',cls:'ph2'},
+  {id:3,title:'Phase 3 — Dispatch Workflows',cls:'ph3'},
+  {id:4,title:'Phase 4 — Financial Workflows',cls:'ph4'},
+  {id:5,title:'Phase 5 — Management & Analytics',cls:'ph5'},
+];
+const items=[
+  {phase:1,k:'Members',n:'Members List',href:'union-portal-phase1-members-plus/members-list.html',open:true},
+  {phase:1,k:'Members',n:'Member Detail',href:'union-portal-phase1-members-plus/member-detail.html',open:true},
+  {phase:1,k:'Admin',n:'Members — React Admin (Dev)',href:'http://localhost:5173/members',open:true},
+
+  {phase:2,k:'Employers',n:'Employers List',href:'union-portal-phase2-employers-detail-plus/employers-list.html',open:true},
+  {phase:2,k:'Employers',n:'Employer Detail',href:'union-portal-phase2-employers-detail-plus/employer-detail.html',open:true},
+  {phase:2,k:'Admin',n:'Employers — React Admin (Dev)',href:'http://localhost:5173/employers',open:true},
+
+  {phase:3,k:'Dispatch',n:'Requisitions List',href:'union-portal-phase3-dispatch-assign/requisitions-list.html',open:true},
+  {phase:3,k:'Dispatch',n:'Requisition Detail / Form',href:'union-portal-phase3-dispatch-assign/requisition-detail.html',open:true},
+  {phase:3,k:'Dispatch',n:'Dispatch Board',href:'union-portal-phase3-dispatch-assign/dispatch-board.html',open:true},
+  {phase:3,k:'Admin',n:'Requisitions — React Admin (Dev)',href:'http://localhost:5173/requisitions',open:true},
+
+  {phase:4,k:'Dues',n:'Dues Dashboard',href:'union-portal-phase4-financial-plus/dues-dashboard.html',open:true},
+  {phase:4,k:'Dues',n:'Post Payment Flow',href:'union-portal-phase4-financial-plus/post-payment.html',open:true},
+  {phase:4,k:'Dues',n:'Payment Detail Drawer',open:false},
+  {phase:4,k:'Admin',n:'Payments — React Admin (Dev)',href:'http://localhost:5173/payments',open:true},
+
+  {phase:5,k:'Reports',n:'Reports Dashboard',href:'union-portal-phase5-persist/reports-dashboard.html',open:true},
+  {phase:5,k:'Reports',n:'Report Detail',href:'union-portal-phase5-persist/report-detail.html',open:true},
+  {phase:5,k:'Settings',n:'Settings Dashboard',href:'union-portal-phase5-persist/settings-dashboard.html',open:true},
+  {phase:5,k:'Admin',n:'Reports — React Admin (Dev)',href:'http://localhost:5173/reports',open:true},
+  {phase:5,k:'Admin',n:'Settings — React Admin (Dev)',href:'http://localhost:5173/settings',open:true},
+];
+function lane(p){return `<section class="card lane ${p.cls}"><div class="h3">${p.title}</div><div data-wrap></div></section>`}
+function card(i){
+  const isDev = (i.href||'').startsWith('http://localhost:5173');
+  const btn=i.open?`<a class="btn" href="${i.href}">Open</a>`:`<span class="btn disabled">Open</span>`;
+  const badge = isDev?'<span class="pill dev">Dev</span>':'';
+  return `<article class="card" style="margin-top:10px">
+    <div class="h3" style="margin-top:0;color:#9fb1c1">${i.k||''}</div>
+    <div class="top" style="margin:0"><div class="title-wrap"><h2 class="h h2" style="margin:0">${i.n}</h2>${badge}</div>${btn}</div>
+  </article>`;
+}
+function render(filter=''){
+  const lanes=document.getElementById('lanes'); lanes.innerHTML='';
+  phases.forEach(p=>{
+    const w=document.createElement('div'); w.innerHTML=lane(p);
+    const host=w.firstElementChild; const target=host.querySelector('[data-wrap]');
+    items.filter(i=>i.phase===p.id && (filter==='' || i.n.toLowerCase().includes(filter)|| (i.k||'').toLowerCase().includes(filter))).forEach(i=>{
+      const c=document.createElement('div'); c.innerHTML=card(i); target.appendChild(c.firstElementChild);
+    });
+    lanes.appendChild(host);
+  });
+}
+render();
+document.getElementById('q').addEventListener('input', (e)=>render(e.target.value.trim().toLowerCase()));
+</script>
+</div>
+</body></html>
+

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Settings Dashboard • Union Portal</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head><body>
+<div class="container">
+<div class="card phase-accent">
+  <div class="top">
+    <div>
+      <h1 class="h h1">Settings Dashboard</h1>
+      <div class="note">RBAC & Audit toggles are saved and restored from your browser.</div>
+    </div>
+    <a class="btn" href="roadmap.html">Back</a>
+  </div>
+  <div class="grid" style="grid-template-columns:repeat(2,1fr)">
+    <div class="card">
+      <div class="top" style="justify-content:space-between;width:100%">
+        <div><div class="h3">RBAC</div><p style="margin:0" class="note">Role-based access control</p></div>
+        <label class="switch" id="rbac"></label>
+      </div>
+      <p class="note">When enabled, fine-grained permissions apply across modules.</p>
+    </div>
+    <div class="card">
+      <div class="top" style="justify-content:space-between;width:100%">
+        <div><div class="h3">Audit</div><p style="margin:0" class="note">Audit log tracking</p></div>
+        <label class="switch" id="audit"></label>
+      </div>
+      <p class="note">Record create/update/delete events and surface in reports.</p>
+    </div>
+    <div class="card">
+      <div class="h3">Dictionaries</div>
+      <p class="note">Edit dropdown values (Classification, Duty, Occupation)</p>
+      <button class="btn">Open</button>
+    </div>
+    <div class="card">
+      <div class="h3">Rates</div>
+      <p class="note">Configure dues rates by occupation</p>
+      <button class="btn">Open</button>
+    </div>
+  </div>
+</div>
+<script>
+const KEY='p5_settings';
+function load(){ try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {};} }
+function save(s){ localStorage.setItem(KEY, JSON.stringify(s)); }
+const state=load();
+const rbac=document.getElementById('rbac');
+const audit=document.getElementById('audit');
+if(state.rbac) rbac.classList.add('active');
+if(state.audit) audit.classList.add('active');
+rbac.addEventListener('click',()=>{ rbac.classList.toggle('active'); state.rbac=rbac.classList.contains('active'); save(state); });
+audit.addEventListener('click',()=>{ audit.classList.toggle('active'); state.audit=audit.classList.contains('active'); save(state); });
+</script>
+</div>
+<script src="assets/app.js"></script>
+</body></html>

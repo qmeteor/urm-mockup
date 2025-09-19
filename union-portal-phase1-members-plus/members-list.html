@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Members List • Union Portal</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head><body>
+<div class="container">
+<div class="top">
+  <h1 class="h h1">Members</h1>
+  <div class="header-actions">
+    <a class="btn" href="roadmap.html">Roadmap</a>
+    <a class="btn primary" href="#">+ New Member</a>
+  </div>
+</div>
+<div class="layout">
+  <aside class="sidebar card">
+    <h3 class="h3">Filters</h3>
+    <div class="h3" style="margin-top:4px;color:#8ab4ff">Phase 1</div>
+    <div class="rule">This list sets reusable patterns for filters and tables.</div>
+    <div class="field"><label>Classification</label><select><option>Any</option><option>BT</option><option>RF</option></select></div>
+    <div class="field"><label>Duty</label><select><option>Any</option><option>SM</option><option>RJ</option></select></div>
+    <div class="field"><label>Status</label><select><option>Any</option><option>AC</option><option>INAC</option></select></div>
+  </aside>
+  <main class="card">
+    <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+      <div class="placeholder-chart">Members by Classification</div>
+      <div class="placeholder-chart">Members by Status</div>
+      <div class="placeholder-chart">Certs Expiring</div>
+    </div>
+    <table class="table" id="membersTable" style="margin-top:12px">
+      <thead><tr><th>Name</th><th>IA #</th><th>Duty</th><th>Class</th><th>Status</th><th>Employer</th><th>Paid-through</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </main>
+  <aside></aside>
+</div>
+<script>
+const rows=[
+  ['GORD R ALLEN','000872549','SM','BT','AC','ABC Roofing','1990-11-30'],
+  ['JANE SMITH','000872888','RJ','RF','AC','XYZ Sheet','2025-06-30']
+];
+renderTable(document.getElementById('membersTable'), rows);
+document.getElementById('membersTable').addEventListener('click',(e)=>{
+  if(e.target.closest('tr')) location.href='member-detail.html';
+});
+</script>
+</div>
+<script src="assets/app.js"></script>
+</body></html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dispatch Board • Union Portal</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head><body>
+<div class="container">
+<div class="card phase-accent">
+  <div class="top">
+    <div>
+      <h1 class="h h1">Dispatch Board <span class="tag warn" data-status-tag>Open</span></h1>
+      <div class="h3">REQ-1021 — Need <span id="need">3</span> • Assigned <span id="assigned">0</span></div>
+    </div>
+    <div>
+      <a class="btn" href="requisition-detail.html">Back to Requisition</a>
+      <a class="btn primary" id="finalize">Finalize Assignments</a>
+    </div>
+  </div>
+  <div class="grid" style="grid-template-columns:1fr 1fr 1fr;gap:16px">
+    <section class="card">
+      <div class="top"><h2 class="h h2">Candidate Pool</h2><button class="btn" id="addFromPool">Add Selected</button></div>
+      <table class="table" id="candTable"><thead><tr><th>Member</th><th>Duty</th><th>Status</th><th>Score</th></tr></thead><tbody></tbody></table>
+    </section>
+    <section class="card">
+      <div class="top"><h2 class="h h2">Matching</h2><button class="btn" id="addFromMatch">Add Selected</button></div>
+      <table class="table" id="matchTable"><thead><tr><th>Rank</th><th>Member</th><th>Eligible</th></tr></thead><tbody></tbody></table>
+    </section>
+    <section class="card">
+      <div class="top"><h2 class="h h2">Assignments & Log</h2><button class="btn" id="clearAssign">Clear</button></div>
+      <table class="table" id="logTable"><thead><tr><th>Member</th><th>Status</th><th>Notes</th></tr></thead><tbody></tbody></table>
+    </section>
+  </div>
+  <div class="toast"></div>
+</div>
+<script>
+const NEED=3;
+
+function renderCounts(){
+  const a = JSON.parse(localStorage.getItem('req-1021-assignments') || '[]');
+  document.getElementById('assigned').textContent = a.length;
+  document.getElementById('need').textContent = NEED;
+}
+
+function renderAll(){
+  renderTable(document.getElementById('candTable'), [
+    ['GORD R ALLEN','RJ','AC','92'],
+    ['JANE SMITH','RJ','AC','90'],
+    ['ALONSO REYES','RJ','AC','86'],
+    ['KAI WONG','RJ','AC','84']
+  ]);
+  renderTable(document.getElementById('matchTable'), [
+    ['1','JANE SMITH','Yes'],
+    ['2','GORD R ALLEN','Yes'],
+    ['3','ALONSO REYES','Yes']
+  ]);
+  const assigned = JSON.parse(localStorage.getItem('req-1021-assignments') || '[]');
+  const logRows = assigned.length ? assigned.map(n=>[n,'Assigned','Set via board']) : [['—','—','—']];
+  renderTable(document.getElementById('logTable'), logRows);
+  renderCounts();
+  syncStatusTags();
+}
+
+// Selection enable
+enableRowSelection('candTable');
+enableRowSelection('matchTable');
+
+function addSelectedFrom(tableId, nameColIdx){
+  const names = readSelectedNames(tableId, nameColIdx);
+  if(!names.length){ toast('Select rows to add'); return; }
+  let assigned = JSON.parse(localStorage.getItem('req-1021-assignments') || '[]');
+  names.forEach(n=>{ if(!assigned.includes(n) && assigned.length < NEED) assigned.push(n); });
+  localStorage.setItem('req-1021-assignments', JSON.stringify(assigned));
+  toast(`Added ${names.length} candidate(s)`);
+  // Clear selection
+  document.querySelectorAll('#'+tableId+' tbody tr.selected').forEach(tr=>tr.classList.remove('selected'));
+  renderAll();
+  if(assigned.length >= NEED){
+    localStorage.setItem('req-1021-status','Filled');
+    syncStatusTags();
+    toast('Requirement filled');
+  } else {
+    localStorage.setItem('req-1021-status','Matching');
+    syncStatusTags();
+  }
+}
+
+document.getElementById('addFromPool').addEventListener('click', ()=>addSelectedFrom('candTable', 0));
+document.getElementById('addFromMatch').addEventListener('click', ()=>addSelectedFrom('matchTable', 1));
+document.getElementById('clearAssign').addEventListener('click', ()=>{
+  localStorage.setItem('req-1021-assignments','[]');
+  localStorage.setItem('req-1021-status','Open');
+  renderAll();
+  toast('Cleared assignments');
+});
+document.getElementById('finalize').addEventListener('click', ()=>{
+  const assigned = JSON.parse(localStorage.getItem('req-1021-assignments') || '[]');
+  if(assigned.length >= NEED){
+    localStorage.setItem('req-1021-status','Filled');
+    toast('Finalized: Filled');
+  } else {
+    toast('Need 3 assigned to finalize');
+  }
+  syncStatusTags();
+});
+renderAll();
+</script>
+</div>
+<script src="assets/app.js"></script>
+</body></html>

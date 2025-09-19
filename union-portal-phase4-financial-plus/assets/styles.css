@@ -1,0 +1,43 @@
+
+:root{
+  --bg:#0b0f14; --panel:#0f1620; --ink:#e6edf3; --muted:#9fb1c1; --line:#223042; --chip:#182331; --brand:#1f6feb;
+  --ph4:#bf3989; --ok:#2ea043; --warn:#d29922;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.5 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto}
+a{color:#8ab4ff;text-decoration:none}
+.container{max-width:1200px;margin:0 auto;padding:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
+.h{margin:0 0 8px 0}
+.h1{font-size:22px}
+.h2{font-size:18px}
+.h3{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:16px}
+.btn{padding:8px 10px;border:1px solid var(--line);background:#0c131c;color:var(--ink);border-radius:8px;cursor:pointer}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.grid{display:grid;gap:12px}
+.table{width:100%;border-collapse:collapse;background:#0c131c;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.table th,.table td{padding:10px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}
+.table tr:hover{background:#0e1724;cursor:pointer}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+input,select,textarea{width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#0c131c;color:#e6edf3}
+.placeholder-chart{height:160px;border:1px dashed #31465f;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#9fb1c1}
+.phase-accent{border-top:3px solid var(--ph4)}
+.badge{padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:#0c131c;font-size:12px}
+/* Drawer */
+.drawer{position:fixed;top:0;right:0;width:440px;height:100%;background:var(--panel);border-left:1px solid var(--line);transform:translateX(100%);transition:.25s;padding:16px;z-index:50}
+.drawer.open{transform:translateX(0)}
+.backdrop{position:fixed;inset:0;background:#0008;opacity:0;pointer-events:none;transition:.2s}
+.backdrop.show{opacity:1;pointer-events:auto}
+/* Modal (refund wizard) */
+.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:60;opacity:0;pointer-events:none;transition:.2s}
+.modal.show{opacity:1;pointer-events:auto}
+.modal .sheet{width:560px;max-width:90%;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.steps{display:flex;gap:8px;margin-bottom:12px}
+.step{flex:1;text-align:center;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#0c131c}
+.step.active{border-color:var(--ph4);font-weight:600}
+.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+.note{color:#9fb1c1}
+.kv{display:grid;grid-template-columns:160px 1fr;gap:8px 12px}
+.kv .k{color:var(--muted)}
+.toast{position:fixed;right:16px;bottom:16px;background:#0c131c;border:1px solid var(--line);padding:10px 12px;border-radius:8px;opacity:0;transform:translateY(8px);transition:.2s;z-index:70}
+.toast.show{opacity:1;transform:translateY(0)}

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dues Dashboard • Union Portal</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head><body>
+<div class="container">
+<div class="card phase-accent">
+  <div class="top">
+    <h1 class="h h1">Dues Dashboard</h1>
+    <div>
+      <a class="btn" href="roadmap.html">Phase 4</a>
+      <a class="btn primary" href="post-payment.html">+ Post Payment</a>
+    </div>
+  </div>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+    <div class="placeholder-chart">Payments by Type (30d)</div>
+    <div class="placeholder-chart">Employer vs Member</div>
+    <div class="placeholder-chart">Aging</div>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <div class="top"><h2 class="h h2" style="margin:0">Recent Payments</h2><span class="note">Click a row to view details</span></div>
+    <table class="table" id="payTable">
+      <thead><tr><th>ID</th><th>Date</th><th>Payer</th><th>Amount</th><th>Method</th><th>Applied To</th><th>Status</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Drawer -->
+<div class="backdrop" id="backdrop"></div>
+<aside class="drawer" id="drawer">
+  <div class="top">
+    <h2 class="h h2" style="margin:0">Payment Detail</h2>
+    <button class="btn" id="closeDrawer">Close</button>
+  </div>
+  <div id="drawerBody" class="kv"></div>
+  <div class="h3">Allocations</div>
+  <table class="table" id="allocTable"><thead><tr><th>Member</th><th>Amount</th><th>Notes</th></tr></thead><tbody></tbody></table>
+  <div class="actions">
+    <button class="btn" id="print">Print Receipt</button>
+    <button class="btn primary" id="refund">Refund / Adjust</button>
+  </div>
+</aside>
+
+<!-- Refund/Adjust modal wizard -->
+<div class="modal" id="refundModal">
+  <div class="sheet">
+    <div class="top">
+      <h2 class="h h2" style="margin:0">Refund / Adjustment</h2>
+      <button class="btn" id="closeRefund">Close</button>
+    </div>
+    <div class="steps">
+      <div class="step active" data-step="1">1. Type</div>
+      <div class="step" data-step="2">2. Amount</div>
+      <div class="step" data-step="3">3. Confirm</div>
+    </div>
+    <div id="wiz">
+      <section data-pane="1">
+        <div class="grid" style="grid-template-columns:1fr 1fr">
+          <div>
+            <div class="h3">Action Type</div>
+            <select id="actType"><option value="Partial Refund">Partial Refund</option><option value="Full Refund">Full Refund</option><option value="Adjustment">Adjustment</option></select>
+          </div>
+          <div>
+            <div class="h3">Reason</div>
+            <select id="reason"><option>Overpayment</option><option>Returned EFT</option><option>Clerical error</option></select>
+          </div>
+        </div>
+        <p class="note">Choose the action and reason.</p>
+      </section>
+      <section data-pane="2" style="display:none">
+        <div class="grid" style="grid-template-columns:1fr 1fr">
+          <div><div class="h3">Amount</div><input id="adjAmt" value="20.00"></div>
+          <div><div class="h3">Method</div><select id="adjMethod"><option>Cash</option><option>Cheque</option><option>EFT</option></select></div>
+        </div>
+        <div class="h3">Notes</div>
+        <textarea id="adjNotes" rows="3" placeholder="Optional…"></textarea>
+        <p class="note">Amount must be greater than 0 and not exceed original.</p>
+      </section>
+      <section data-pane="3" style="display:none">
+        <div class="kv">
+          <div class="k">Payment</div><div id="cPay"></div>
+          <div class="k">Action</div><div id="cAction"></div>
+          <div class="k">Amount</div><div id="cAmt"></div>
+          <div class="k">Reason</div><div id="cReason"></div>
+          <div class="k">Method</div><div id="cMethod"></div>
+        </div>
+        <p class="note">This will record a refund/adjustment entry (mock).</p>
+      </section>
+    </div>
+    <div class="actions">
+      <button class="btn" id="back">Back</button>
+      <button class="btn primary" id="next">Next</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast"></div>
+
+<script>
+const payments=[
+  {id:'P-2401',date:'2025-06-01',payer:'ABC Roofing',amount:2400.00,method:'EFT',applied:'Allocations',status:'Cleared',alloc:[['GORD R ALLEN','$120.00','May dues'],['JANE SMITH','$120.00','May dues']]},
+  {id:'P-2402',date:'2025-06-03',payer:'GORD R ALLEN',amount:120.00,method:'Cash',applied:'Advance',status:'Cleared',alloc:[['GORD R ALLEN','$120.00','Advance']]},
+  {id:'P-2403',date:'2025-06-05',payer:'FlexMaster',amount:1080.00,method:'Cheque',applied:'Allocations',status:'Pending',alloc:[['ALONSO REYES','$90.00','May dues']]}
+];
+let currentIndex = 0;
+
+function renderList(){
+  const rows = payments.map(p=>[p.id, p.date, p.payer, `$${p.amount.toFixed(2)}`, p.method, p.applied, p.status]);
+  renderTable(document.getElementById('payTable'), rows);
+}
+renderList();
+
+// Drawer handling
+const drawer=document.getElementById('drawer'), backdrop=document.getElementById('backdrop'), body=document.getElementById('drawerBody');
+function openDrawerByIndex(idx){
+  currentIndex = idx;
+  const p = payments[idx];
+  body.innerHTML = `
+    <div class="k">Payment ID</div><div>${p.id}</div>
+    <div class="k">Date</div><div>${p.date}</div>
+    <div class="k">Payer</div><div>${p.payer}</div>
+    <div class="k">Amount</div><div>$${p.amount.toFixed(2)}</div>
+    <div class="k">Method</div><div>${p.method}</div>
+    <div class="k">Applied To</div><div>${p.applied}</div>
+    <div class="k">Status</div><div>${p.status}</div>
+  `;
+  renderTable(document.getElementById('allocTable'), p.alloc);
+  drawer.classList.add('open'); backdrop.classList.add('show');
+}
+function openDrawerById(pid){
+  const idx = payments.findIndex(p=>p.id===pid);
+  if(idx>=0){ openDrawerByIndex(idx); } else { toast('Payment not found'); }
+}
+document.getElementById('payTable').addEventListener('click', (e)=>{
+  const tr = e.target.closest('tr'); if(!tr || tr.parentElement.tagName!=='TBODY') return;
+  openDrawerByIndex(tr.rowIndex-0);
+});
+document.getElementById('closeDrawer').addEventListener('click', ()=>{drawer.classList.remove('open'); backdrop.classList.remove('show');});
+backdrop.addEventListener('click', ()=>{drawer.classList.remove('open'); backdrop.classList.remove('show');});
+
+// Deep-link: ?payment=P-XXXX
+const pid = (new URL(location.href)).searchParams.get('payment');
+if(pid) openDrawerById(pid);
+
+// Refund/Adjust wizard
+const modal=document.getElementById('refundModal');
+function showRefund(){ modal.classList.add('show'); step=1; showStep(1); }
+function hideRefund(){ modal.classList.remove('show'); }
+document.getElementById('refund').addEventListener('click', showRefund);
+document.getElementById('closeRefund').addEventListener('click', hideRefund);
+
+let step=1;
+function showStep(n){
+  step=n;
+  document.querySelectorAll('.step').forEach(el=>el.classList.toggle('active', +el.dataset.step===n));
+  document.querySelectorAll('#wiz [data-pane]').forEach(p=>p.style.display=(+p.dataset.pane===n?'':'none'));
+  document.getElementById('back').disabled = n===1;
+  document.getElementById('next').textContent = n===3 ? 'Submit' : 'Next';
+}
+document.getElementById('back').addEventListener('click', ()=>showStep(step-1));
+document.getElementById('next').addEventListener('click', ()=>{
+  const p = payments[currentIndex];
+  if(step===1){
+    showStep(2);
+  } else if(step===2){
+    const amt = parseFloat(document.getElementById('adjAmt').value||0);
+    if(!(amt>0)){ toast('Amount must be greater than 0'); return; }
+    if(document.getElementById('actType').value!=='Adjustment' && amt>p.amount){ toast('Cannot exceed original amount'); return; }
+    // prep confirm
+    document.getElementById('cPay').textContent = `${p.id} — ${p.payer} — $${p.amount.toFixed(2)}`;
+    document.getElementById('cAction').textContent = document.getElementById('actType').value;
+    document.getElementById('cAmt').textContent = '$'+amt.toFixed(2);
+    document.getElementById('cReason').textContent = document.getElementById('reason').value;
+    document.getElementById('cMethod').textContent = document.getElementById('adjMethod').value;
+    showStep(3);
+  } else {
+    hideRefund();
+    toast('Refund/Adjustment recorded (mock)');
+  }
+});
+</script>
+</div>
+<script src="assets/app.js"></script>
+</body></html>

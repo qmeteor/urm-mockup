@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reports Dashboard • Union Portal</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head><body>
+<div class="container">
+<div class="card phase-accent">
+  <div class="top">
+    <h1 class="h h1">Reports Dashboard</h1>
+    <a class="btn" href="roadmap.html">Back</a>
+  </div>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+    <div class="card"><div class="h3">Total Members</div><div style="font-size:26px;font-weight:600">1,248</div></div>
+    <div class="card"><div class="h3">Active Employers</div><div style="font-size:26px;font-weight:600">52</div></div>
+    <div class="card"><div class="h3">Open Requisitions</div><div style="font-size:26px;font-weight:600">7</div></div>
+  </div>
+  <div class="grid" style="grid-template-columns:repeat(2,1fr);margin-top:12px">
+    <div class="placeholder-chart">Dues Collected (trend)</div>
+    <div class="placeholder-chart">Dispatches (by classification)</div>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <div class="top"><h2 class="h h2">Recent Reports</h2><span class="note">Click row → detail</span></div>
+    <table class="table" id="repTable">
+      <thead><tr><th>Date</th><th>Report</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr onclick="location.href='report-detail.html?type=dues'"><td>2025-06-01</td><td>Dues Collected (monthly)</td><td>Ready</td></tr>
+        <tr onclick="location.href='report-detail.html?type=dispatch'"><td>2025-06-02</td><td>Dispatch Summary</td><td>Ready</td></tr>
+        <tr onclick="location.href='report-detail.html?type=members'"><td>2025-06-03</td><td>Active Members</td><td>Ready</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</div>
+<script src="assets/app.js"></script>
+</body></html>
