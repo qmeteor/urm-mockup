@@ -1,7 +1,7 @@
 
 :root{
-  --bg:#0b0f14; --panel:#0f1620; --ink:#e6edf3; --muted:#9fb1c1; --line:#223042; --chip:#182331; --brand:#1f6feb;
-  --ph1:#1f6feb; --ph2:#2ea043; --ph3:#d29922; --ph4:#bf3989; --ph5:#a371f7;
+  --bg:pink; --panel:#0f1620; --ink:#1a1a1a; --muted:#5b5b5b; --line:#223042; --chip:#ffd1e1; --brand:#d81b60;
+  --ph1:#d81b60; --ph2:#2ea043; --ph3:#d29922; --ph4:#bf3989; --ph5:#a371f7;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.5 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto}
@@ -53,3 +53,17 @@ input[type="search"], input[type="date"], input[type="text"], select, textarea{
 .right-rail .note{margin-bottom:10px}
 .rule{border-left:3px solid #2b3c52;padding-left:10px;margin:8px 0;color:#9fb1c1}
 .header-actions .btn{white-space:nowrap}
+
+/* Full-viewport and responsive helpers */
+.full-viewport .container{max-width:100%;width:100%;padding-left:16px;padding-right:16px}
+.table-wrap{width:100%;overflow-x:auto}
+.grid.cols-3{grid-template-columns:repeat(3,1fr)}
+@media (max-width:1200px){
+  .layout{grid-template-columns:240px 1fr}
+  .grid.cols-3{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:800px){
+  .layout{grid-template-columns:1fr}
+  .full-viewport .layout{min-height:calc(100vh - 120px)}
+  .grid.cols-3{grid-template-columns:1fr}
+}

@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Members List • Union Portal</title>
 <link rel="stylesheet" href="assets/styles.css">
-</head><body>
+</head><body class="full-viewport">
 <div class="container">
 <div class="top">
   <h1 class="h h1">Members</h1>
@@ -22,22 +22,24 @@
     <div class="field"><label>Status</label><select><option>Any</option><option>AC</option><option>INAC</option></select></div>
   </aside>
   <main class="card">
-    <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+    <div class="grid cols-3">
       <div class="placeholder-chart">Members by Classification</div>
       <div class="placeholder-chart">Members by Status</div>
       <div class="placeholder-chart">Certs Expiring</div>
     </div>
-    <table class="table" id="membersTable" style="margin-top:12px">
-      <thead><tr><th>Name</th><th>IA #</th><th>Duty</th><th>Class</th><th>Status</th><th>Employer</th><th>Paid-through</th></tr></thead>
-      <tbody></tbody>
-    </table>
+    <div class="table-wrap" style="margin-top:12px">
+      <table class="table" id="membersTable">
+        <thead><tr><th>Name</th><th>IA #</th><th>Duty</th><th>Class</th><th>Status</th><th>Employer</th><th>Paid-through</th><th>Notes</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
   </main>
   <aside></aside>
 </div>
 <script>
 const rows=[
-  ['GORD R ALLEN','000872549','SM','BT','AC','ABC Roofing','1990-11-30'],
-  ['JANE SMITH','000872888','RJ','RF','AC','XYZ Sheet','2025-06-30']
+  ['GORD R ALLEN','000872549','SM','BT','AC','ABC Roofing','1990-11-30','Eligible for upgrade'],
+  ['JANE SMITH','000872888','RJ','RF','AC','XYZ Sheet','2025-06-30','On leave until Oct']
 ];
 renderTable(document.getElementById('membersTable'), rows);
 document.getElementById('membersTable').addEventListener('click',(e)=>{
