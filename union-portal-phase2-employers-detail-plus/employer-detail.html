@@ -3,46 +3,1572 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Employer Detail • Union Portal</title>
 <link rel="stylesheet" href="assets/styles.css">
+<style>
+/* Dark theme employer detail template */
+body {
+  background: #ffffff;
+  color: #000000;
+  margin: 0;
+  padding: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  position: relative;
+}
+
+.employer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.employer-title {
+  font-size: 28px;
+  font-weight: bold;
+  color: #000000;
+  margin: 0;
+}
+
+.employer-address {
+  background: #e9ecef;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #e2e8f0;
+  margin-left: 20px;
+  max-width: 300px;
+}
+
+.close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: #adb5bd;
+  border: none;
+  border-radius: 4px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #000000;
+  font-size: 18px;
+}
+
+.close-btn:hover {
+  background: #718096;
+}
+
+.legal-name {
+  font-size: 14px;
+  color: #6c757d;
+  margin-bottom: 16px;
+}
+
+.contact-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.contact-item {
+  background: #e9ecef;
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  color: #e2e8f0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.contact-item:hover {
+  background: #adb5bd;
+  transform: translateY(-1px);
+}
+
+.contact-item.clickable {
+  text-decoration: underline;
+}
+
+.contact-item.clickable:hover {
+  background: #1f6feb;
+  color: #000000;
+}
+
+.contact-label {
+  font-size: 12px;
+  color: #6c757d;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+
+.tabs {
+  display: flex;
+  border-bottom: 1px solid #adb5bd;
+  margin: 20px 0 16px 0;
+  gap: 0;
+}
+
+.tab {
+  padding: 12px 16px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  color: #6c757d;
+  border-radius: 8px 8px 0 0;
+  margin-right: 2px;
+  transition: all 0.2s;
+}
+
+.tab.active {
+  background: #e9ecef;
+  color: #000000;
+  font-weight: 500;
+}
+
+.tab:hover:not(.active) {
+  background: #e9ecef;
+  color: #e2e8f0;
+}
+
+.search-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.search-input {
+  padding: 8px 12px;
+  border: 1px solid #adb5bd;
+  border-radius: 6px;
+  font-size: 14px;
+  width: 200px;
+  background: #e9ecef;
+  color: #000000;
+}
+
+.search-input::placeholder {
+  color: #6c757d;
+}
+
+.summary-boxes {
+  display: flex;
+  gap: 16px;
+}
+
+.summary-box {
+  border: 2px solid #000000;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #000000;
+  background: #f8f9fa;
+}
+
+.members-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 16px;
+}
+
+.members-table th {
+  background: #e9ecef;
+  padding: 12px;
+  text-align: left;
+  font-size: 14px;
+  color: #000000;
+  border-bottom: 1px solid #adb5bd;
+  position: relative;
+  font-weight: 500;
+}
+
+.members-table th::after {
+  content: '↕';
+  position: absolute;
+  right: 8px;
+  font-size: 12px;
+  color: #6c757d;
+}
+
+.members-table td {
+  padding: 12px;
+  border-bottom: 1px solid #e9ecef;
+  font-size: 14px;
+  color: #000000;
+}
+
+.no-members {
+  text-align: center;
+  color: #6c757d;
+  font-style: italic;
+  padding: 40px;
+}
+
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+}
+
+.pagination-info {
+  font-size: 14px;
+  color: #6c757d;
+}
+
+.pagination-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.pagination-btn {
+  background: #adb5bd;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #000000;
+  cursor: pointer;
+}
+
+.pagination-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.active-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  font-size: 14px;
+  color: #000000;
+}
+
+/* Tab content styling */
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+/* Modal styling */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.close-modal-btn {
+  background: #adb5bd;
+  border: none;
+  border-radius: 4px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #000000;
+  font-size: 18px;
+}
+
+.close-modal-btn:hover {
+  background: #718096;
+}
+
+.modal-form {
+  padding: 20px;
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.form-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group.full-width {
+  flex: 1;
+}
+
+.form-group label {
+  color: #000000;
+  font-weight: 500;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.form-group input {
+  padding: 10px 12px;
+  background: #e9ecef;
+  border: 1px solid #adb5bd;
+  border-radius: 6px;
+  color: #000000;
+  font-size: 14px;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #1f6feb;
+  box-shadow: 0 0 0 2px rgba(31, 111, 235, 0.2);
+}
+
+.form-group input::placeholder {
+  color: #6c757d;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #e9ecef;
+}
+
+.btn-cancel {
+  padding: 10px 20px;
+  background: #adb5bd;
+  border: none;
+  border-radius: 6px;
+  color: #000000;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.btn-cancel:hover {
+  background: #718096;
+}
+
+.btn-save {
+  padding: 10px 20px;
+  background: #1f6feb;
+  border: none;
+  border-radius: 6px;
+  color: #000000;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.btn-save:hover {
+  background: #1e5fd4;
+}
+
+/* Action buttons styling */
+.action-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 14px;
+  margin: 0 2px;
+  transition: background-color 0.2s;
+}
+
+.edit-btn:hover {
+  background: #e9ecef;
+}
+
+.delete-btn:hover {
+  background: #fed7d7;
+}
+</style>
 </head><body>
 <div class="container">
-<div class="top">
-  <h1 class="h h1">ABC Roofing</h1>
-  <div><a class="btn" href="employers-list.html">Back to List</a><a class="btn primary" href="#">+ Add Note</a></div>
+  <button class="close-btn" onclick="closeDetail()">×</button>
+  
+  <div class="employer-header">
+    <div>
+      <h1 class="employer-title" id="employerTitle">Loading...</h1>
+      <div class="legal-name" id="legalName">Legal Name: Loading...</div>
+    </div>
+    <div class="employer-address" id="employerAddress">Loading address...</div>
+  </div>
+
+  <div class="contact-row" id="contactRow">
+    <!-- Contact items will be populated dynamically -->
+  </div>
+
+  <div class="contact-label">CONTACT:</div>
+  <div class="contact-row" id="contactPersonRow">
+    <!-- Contact person items will be populated dynamically -->
 </div>
+
+  <!-- Tabs -->
 <div class="tabs">
-  <div class="tab active" data-tab="profile">Profile</div>
-  <div class="tab" data-tab="dues">Dues/Remittance</div>
-  <div class="tab" data-tab="working">Working Members</div>
-  <div class="tab" data-tab="payments">Payments</div>
-  <div class="tab" data-tab="layoffs">Layoffs</div>
-</div>
-<div class="tabpanes">
-  <div class="pane active" data-pane="profile">
-    <div class="kv">
-      <div class="k">Class</div><div>Roofing</div>
-      <div class="k">Contact</div><div>Sam Lee</div>
-      <div class="k">Email</div><div>sam@abcroof.com</div>
-      <div class="k">Phone</div><div>(416) 555-2222</div>
-      <div class="k">Address</div><div>200 King St W, Toronto, ON</div>
+    <button class="tab active" data-tab="working-members">Working Members</button>
+    <button class="tab" data-tab="payments">Payments</button>
+    <button class="tab" data-tab="notes">Notes</button>
+    <button class="tab" data-tab="layoffs">Layoffs</button>
+    <button class="tab" data-tab="job-sites">Job Sites</button>
+  </div>
+
+  <!-- Working Members Tab Content -->
+  <div id="working-members" class="tab-content active">
+    <div class="search-summary">
+      <div>
+        <label style="color: #000000; font-weight: 500;">Search:</label>
+        <input type="text" class="search-input" placeholder="" id="memberSearch">
+      </div>
+      <div class="summary-boxes">
+        <div class="summary-box">Journey People : <span id="journeyCount">0</span></div>
+        <div class="summary-box">Apprentices : <span id="apprenticeCount">0</span></div>
+      </div>
+    </div>
+
+    <table class="members-table">
+      <thead>
+        <tr>
+          <th>Dispatched</th>
+          <th>Member</th>
+          <th>Classification</th>
+          <th>Status</th>
+          <th>Paid Thru</th>
+        </tr>
+      </thead>
+      <tbody id="membersTableBody">
+        <tr>
+          <td colspan="5" class="no-members">No Members Found.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="pagination">
+      <div class="pagination-info">Showing <span id="paginationStart">0</span> to <span id="paginationEnd">0</span> of <span id="paginationTotal">0</span> entries</div>
+      <div class="pagination-buttons">
+        <button class="pagination-btn" disabled id="prevBtn">Previous</button>
+        <button class="pagination-btn" disabled id="nextBtn">Next</button>
+      </div>
     </div>
   </div>
-  <div class="pane" data-pane="dues">
-    <div class="kv"><div class="k">Dues Rate Info</div><div>Linked to Settings → Rates</div><div class="k">Last Payment</div><div>2025-06-01 • $2,400.00</div></div>
+
+  <!-- Payments Tab Content -->
+  <div id="payments" class="tab-content">
+    <div class="search-summary">
+      <div>
+        <label style="color: #000000; font-weight: 500;">Year:</label>
+        <select class="filter-dropdown" id="yearDropdown" style="margin-left: 8px;">
+          <option value="2025">2025</option>
+          <option value="2024">2024</option>
+          <option value="2023">2023</option>
+          <option value="2022">2022</option>
+        </select>
+      </div>
+      <div>
+        <label style="color: #000000; font-weight: 500;">Search:</label>
+        <input type="text" class="search-input" placeholder="" id="paymentSearch" style="margin-left: 8px;">
+      </div>
+    </div>
+
+    <table class="members-table">
+      <thead>
+        <tr>
+          <th>Paid Date</th>
+          <th>Chq. #</th>
+          <th>Chq. Amt.</th>
+          <th>Paid</th>
+          <th>Hours</th>
+        </tr>
+      </thead>
+      <tbody id="paymentsTableBody">
+        <tr>
+          <td colspan="5" class="no-members">No Payments Found.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="pagination">
+      <div class="pagination-info">Showing <span id="paymentsPaginationStart">0</span> to <span id="paymentsPaginationEnd">0</span> of <span id="paymentsPaginationTotal">0</span> entries</div>
+      <div class="pagination-buttons">
+        <button class="pagination-btn" disabled id="paymentsPrevBtn">Previous</button>
+        <button class="pagination-btn" disabled id="paymentsNextBtn">Next</button>
+</div>
+    </div>
   </div>
-  <div class="pane" data-pane="working">
-    <table class="table"><thead><tr><th>Member</th><th>IA #</th><th>Duty</th><th>Status</th></tr></thead><tbody>
-      <tr><td>GORD R ALLEN</td><td>000872549</td><td>SM</td><td>AC</td></tr>
-    </tbody></table>
+  
+  <div id="notes" class="tab-content">
+    <div class="no-members">Notes content will be displayed here.</div>
   </div>
-  <div class="pane" data-pane="payments">
-    <table class="table"><thead><tr><th>Date</th><th>Amount</th><th>Method</th></tr></thead><tbody>
-      <tr><td>2025-06-01</td><td>$2,400.00</td><td>EFT</td></tr>
-    </tbody></table>
+  
+  <div id="layoffs" class="tab-content">
+    <div class="search-summary">
+      <div>
+        <label style="color: #000000; font-weight: 500;">Year:</label>
+        <select class="filter-dropdown" id="layoffYearDropdown" style="margin-left: 8px;">
+          <option value="2025">2025</option>
+          <option value="2024">2024</option>
+          <option value="2023">2023</option>
+          <option value="2022">2022</option>
+        </select>
+      </div>
+      <div>
+        <label style="color: #000000; font-weight: 500;">Search:</label>
+        <input type="text" class="search-input" placeholder="" id="layoffSearch" style="margin-left: 8px;">
+      </div>
+    </div>
+
+    <table class="members-table">
+      <thead>
+        <tr>
+          <th>Mem</th>
+          <th>Start Date</th>
+          <th>End Date</th>
+        </tr>
+      </thead>
+      <tbody id="layoffsTableBody">
+        <tr>
+          <td colspan="3" class="no-members">No Layoffs Found.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="pagination">
+      <div class="pagination-info">Showing <span id="layoffsPaginationStart">0</span> to <span id="layoffsPaginationEnd">0</span> of <span id="layoffsPaginationTotal">0</span> entries</div>
+      <div class="pagination-buttons">
+        <button class="pagination-btn" disabled id="layoffsPrevBtn">Previous</button>
+        <button class="pagination-btn" disabled id="layoffsNextBtn">Next</button>
+      </div>
+    </div>
   </div>
-  <div class="pane" data-pane="layoffs">
-    <p>No layoffs recorded.</p>
+  
+  <div id="job-sites" class="tab-content">
+    <div class="search-summary">
+      <div>
+        <label style="color: #000000; font-weight: 500;">Search:</label>
+        <input type="text" class="search-input" placeholder="" id="jobSiteSearch" style="margin-left: 8px;">
+        <div style="margin-top: 8px;">
+          <input type="checkbox" id="jobSiteActive" checked style="margin-right: 8px;">
+          <label for="jobSiteActive" style="color: #000000; font-weight: 500;">Active</label>
+        </div>
+      </div>
+      <div>
+        <button class="nav-btn primary" onclick="addJobSite()" style="margin-top: 20px;">+ Add Job Site</button>
+      </div>
+    </div>
+
+    <table class="members-table">
+      <thead>
+        <tr>
+          <th>Area</th>
+          <th>Location</th>
+          <th>City</th>
+          <th>Site Contact</th>
+          <th>Foreperson</th>
+          <th>Report To</th>
+          <th>Active</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="jobSitesTableBody">
+        <tr>
+          <td colspan="8" class="no-members">No Job Sites Found.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="pagination">
+      <div class="pagination-info">Showing <span id="jobSitesPaginationStart">0</span> to <span id="jobSitesPaginationEnd">0</span> of <span id="jobSitesPaginationTotal">0</span> Sites</div>
+      <div class="pagination-buttons">
+        <button class="pagination-btn" disabled id="jobSitesPrevBtn">Previous</button>
+        <button class="pagination-btn" id="jobSitesPage1" style="background: #1f6feb; color: #000000;">1</button>
+        <button class="pagination-btn" disabled id="jobSitesNextBtn">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="active-checkbox">
+    <input type="checkbox" id="active" checked>
+    <label for="active">Active</label>
   </div>
 </div>
+
+<!-- Add Job Site Modal -->
+<div id="jobSiteModal" class="modal" style="display: none;">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2 style="margin: 0; color: #000000;">Add New Job Site</h2>
+      <button class="close-modal-btn" onclick="closeJobSiteModal()">×</button>
+    </div>
+    
+    <form id="jobSiteForm" class="modal-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="newArea">Area:</label>
+          <input type="text" id="newArea" required>
+        </div>
+        <div class="form-group">
+          <label for="newLocation">Location:</label>
+          <input type="text" id="newLocation" required>
+        </div>
+      </div>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="newCity">City:</label>
+          <input type="text" id="newCity" required>
+        </div>
+        <div class="form-group">
+          <label for="newForeperson">Foreperson:</label>
+          <input type="text" id="newForeperson">
+        </div>
+      </div>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="newSiteContact">Site Contact Phone:</label>
+          <input type="text" id="newSiteContact" placeholder="e.g., 9058881348">
+        </div>
+        <div class="form-group">
+          <label for="newSiteEmail">Site Email:</label>
+          <input type="email" id="newSiteEmail" placeholder="e.g., site@company.com">
+        </div>
+      </div>
+      
+      <div class="form-row">
+        <div class="form-group full-width">
+          <label for="newReportTo">Report To:</label>
+          <input type="text" id="newReportTo" required>
+        </div>
+      </div>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label>
+            <input type="checkbox" id="newActive" checked>
+            Active
+          </label>
+        </div>
+      </div>
+      
+      <div class="modal-buttons">
+        <button type="button" class="btn-cancel" onclick="closeJobSiteModal()">Cancel</button>
+        <button type="submit" class="btn-save">Save Job Site</button>
+      </div>
+    </form>
+  </div>
 </div>
+
+<!-- Edit Job Site Modal -->
+<div id="editJobSiteModal" class="modal" style="display: none;">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2 style="margin: 0; color: #000000;">Edit Job Site</h2>
+      <button class="close-modal-btn" onclick="closeEditJobSiteModal()">×</button>
+    </div>
+    
+    <form id="editJobSiteForm" class="modal-form">
+      <input type="hidden" id="editJobSiteIndex">
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="editArea">Area:</label>
+          <input type="text" id="editArea" required>
+        </div>
+        <div class="form-group">
+          <label for="editLocation">Location:</label>
+          <input type="text" id="editLocation" required>
+        </div>
+      </div>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="editCity">City:</label>
+          <input type="text" id="editCity" required>
+        </div>
+        <div class="form-group">
+          <label for="editForeperson">Foreperson:</label>
+          <input type="text" id="editForeperson">
+        </div>
+      </div>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="editSiteContact">Site Contact Phone:</label>
+          <input type="text" id="editSiteContact" placeholder="e.g., 9058881348">
+        </div>
+        <div class="form-group">
+          <label for="editSiteEmail">Site Email:</label>
+          <input type="email" id="editSiteEmail" placeholder="e.g., site@company.com">
+        </div>
+      </div>
+      
+      <div class="form-row">
+        <div class="form-group full-width">
+          <label for="editReportTo">Report To:</label>
+          <input type="text" id="editReportTo" required>
+        </div>
+      </div>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label>
+            <input type="checkbox" id="editActive" checked>
+            Active
+          </label>
+        </div>
+      </div>
+      
+      <div class="modal-buttons">
+        <button type="button" class="btn-cancel" onclick="closeEditJobSiteModal()">Cancel</button>
+        <button type="submit" class="btn-save">Update Job Site</button>
+      </div>
+    </form>
+</div>
+</div>
+
+<script>
+// Employer data template - this would normally come from a database or API
+const employerData = {
+  'ontario-ltd': {
+    name: 'ONTARIO LTD. (JASON DODDS)',
+    legalName: 'ONTARIO LTD. (JASON DODDS)',
+    address: '271 KIRKVALLEY CRES, AURORA, L4G7S2',
+    workPhone: '(416) 990-1644',
+    faxPhone: '',
+    website: 'no website...',
+    contactPerson: 'JASON DODDS',
+    contactPhone: 'NO PHONE NUMBER',
+    contactEmail: 'NO EMAIL',
+    active: true,
+    members: []
+  },
+  'abc-roofing': {
+    name: 'ABC ROOFING',
+    legalName: 'ABC ROOFING INC.',
+    address: '200 KING ST W, TORONTO, ON M5H3T4',
+    workPhone: '(416) 555-2222',
+    faxPhone: '(416) 555-2223',
+    website: 'www.abcroofing.com',
+    contactPerson: 'SAM LEE',
+    contactPhone: '(416) 555-2224',
+    contactEmail: 'sam@abcroof.com',
+    active: true,
+    members: [
+      { dispatched: '2025-01-15', member: 'GORD R ALLEN', classification: 'Journeyman', status: 'Active', paidThru: '2025-12-31' }
+    ],
+    payments: [
+      { paidDate: '2025-06-01', chequeNumber: '12345', chequeAmount: '$2,400.00', paid: '$2,400.00', hours: '80' },
+      { paidDate: '2025-05-01', chequeNumber: '12344', chequeAmount: '$2,400.00', paid: '$2,400.00', hours: '80' },
+      { paidDate: '2025-04-01', chequeNumber: '12343', chequeAmount: '$2,400.00', paid: '$2,400.00', hours: '80' }
+    ],
+    layoffs: [
+      { member: 'GORD R ALLEN', startDate: '2025-01-15', endDate: '2025-03-15' },
+      { member: 'JANE SMITH', startDate: '2025-02-01', endDate: '2025-04-01' }
+    ],
+    jobSites: [
+      { area: 'GORMLEY', location: 'MAIN', city: 'GORMLEY', siteContact: 'PHN 9058881348', siteEmail: 'NO SITE EMAIL', foreperson: '', reportTo: 'DAVID MURRAY-AN', active: true }
+    ]
+  },
+  'xyz-sheet': {
+    name: 'XYZ SHEET METAL',
+    legalName: 'XYZ SHEET METAL INC.',
+    address: '100 MAIN ST, MISSISSAUGA, ON L5T1A1',
+    workPhone: '(905) 555-3333',
+    faxPhone: '(905) 555-3334',
+    website: 'www.xyzsheetmetal.com',
+    contactPerson: 'PAT NGUYEN',
+    contactPhone: '(905) 555-3335',
+    contactEmail: 'pat@xyzsheetmetal.com',
+    active: true,
+    members: [
+      { dispatched: '2025-01-10', member: 'JOHN SMITH', classification: 'Apprentice', status: 'Active', paidThru: '2025-12-31' },
+      { dispatched: '2025-01-05', member: 'MARY JOHNSON', classification: 'Journeyman', status: 'Active', paidThru: '2025-12-31' }
+    ],
+    payments: [
+      { paidDate: '2025-06-15', chequeNumber: '22345', chequeAmount: '$1,800.00', paid: '$1,800.00', hours: '60' },
+      { paidDate: '2025-05-15', chequeNumber: '22344', chequeAmount: '$1,800.00', paid: '$1,800.00', hours: '60' }
+    ],
+    layoffs: [
+      { member: 'JOHN SMITH', startDate: '2025-03-01', endDate: '2025-05-01' }
+    ],
+    jobSites: [
+      { area: 'MISSISSAUGA', location: 'INDUSTRIAL', city: 'MISSISSAUGA', siteContact: 'PHN 9055553333', siteEmail: 'pat@xyzsheetmetal.com', foreperson: 'MIKE JOHNSON', reportTo: 'PAT NGUYEN', active: true }
+    ]
+  },
+  '404-metal': {
+    name: '404 METAL PRODUCTS INC.',
+    legalName: '404 METAL PRODUCTS INC.',
+    address: '34 CARDICO DR. PO BOX 429, GORMLEY, L0H1G0',
+    workPhone: '(905) 888-1348',
+    faxPhone: '(905) 888-9202',
+    website: 'no website...',
+    contactPerson: 'DAVID MURRAY-AN',
+    contactPhone: 'NO PHONE NUMBER',
+    contactEmail: 'NO EMAIL',
+    active: true,
+    members: [],
+    payments: [],
+    layoffs: [],
+    jobSites: []
+  }
+};
+
+function loadEmployerData(employerId) {
+  const employer = employerData[employerId] || employerData['404-metal']; // Default to 404 Metal Products
+  
+  // Update header information
+  document.getElementById('employerTitle').textContent = employer.name;
+  document.getElementById('legalName').textContent = `Legal Name: ${employer.legalName}`;
+  document.getElementById('employerAddress').textContent = employer.address;
+  
+  // Update contact information
+  const contactRow = document.getElementById('contactRow');
+  contactRow.innerHTML = '';
+  
+  if (employer.workPhone) {
+    const phoneNumber = employer.workPhone.replace(/[^\d]/g, ''); // Remove non-digits
+    contactRow.innerHTML += `<div class="contact-item clickable" onclick="openPhone('${phoneNumber}')">📞 W:${employer.workPhone}</div>`;
+  }
+  if (employer.faxPhone) {
+    const faxNumber = employer.faxPhone.replace(/[^\d]/g, ''); // Remove non-digits
+    contactRow.innerHTML += `<div class="contact-item clickable" onclick="openFax('${faxNumber}')">📠 F:${employer.faxPhone}</div>`;
+  }
+  if (employer.website && employer.website !== 'no website...') {
+    const website = employer.website.startsWith('http') ? employer.website : `https://${employer.website}`;
+    contactRow.innerHTML += `<div class="contact-item clickable" onclick="openWebsite('${website}')">🌐 ${employer.website}</div>`;
+  } else {
+    contactRow.innerHTML += `<div class="contact-item">🌐 ${employer.website}</div>`;
+  }
+  
+  // Update contact person information
+  const contactPersonRow = document.getElementById('contactPersonRow');
+  let contactPersonHtml = `<div class="contact-item">${employer.contactPerson}</div>`;
+  
+  if (employer.contactPhone && employer.contactPhone !== 'NO PHONE NUMBER') {
+    const contactPhoneNumber = employer.contactPhone.replace(/[^\d]/g, ''); // Remove non-digits
+    contactPersonHtml += `<div class="contact-item clickable" onclick="openPhone('${contactPhoneNumber}')">📞 ${employer.contactPhone}</div>`;
+  } else {
+    contactPersonHtml += `<div class="contact-item">📞 ${employer.contactPhone}</div>`;
+  }
+  
+  if (employer.contactEmail && employer.contactEmail !== 'NO EMAIL') {
+    contactPersonHtml += `<div class="contact-item clickable" onclick="openEmail('${employer.contactEmail}')">✉️ ${employer.contactEmail}</div>`;
+  } else {
+    contactPersonHtml += `<div class="contact-item">✉️ ${employer.contactEmail}</div>`;
+  }
+  
+  contactPersonRow.innerHTML = contactPersonHtml;
+  
+  // Update active checkbox
+  document.getElementById('active').checked = employer.active;
+  
+  // Update members table
+  updateMembersTable(employer.members);
+  
+  // Update payments table
+  updatePaymentsTable(employer.payments);
+  
+  // Update layoffs table
+  updateLayoffsTable(employer.layoffs);
+  
+  // Update job sites table
+  updateJobSitesTable(employer.jobSites);
+}
+
+function updateMembersTable(members) {
+  const tbody = document.getElementById('membersTableBody');
+  const journeyCount = members.filter(m => m.classification.toLowerCase().includes('journey')).length;
+  const apprenticeCount = members.filter(m => m.classification.toLowerCase().includes('apprentice')).length;
+  
+  document.getElementById('journeyCount').textContent = journeyCount;
+  document.getElementById('apprenticeCount').textContent = apprenticeCount;
+  
+  if (members.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="5" class="no-members">No Members Found.</td></tr>';
+    document.getElementById('paginationStart').textContent = '0';
+    document.getElementById('paginationEnd').textContent = '0';
+    document.getElementById('paginationTotal').textContent = '0';
+  } else {
+    tbody.innerHTML = members.map(member => `
+      <tr>
+        <td>${member.dispatched}</td>
+        <td>${member.member}</td>
+        <td>${member.classification}</td>
+        <td>${member.status}</td>
+        <td>${member.paidThru}</td>
+      </tr>
+    `).join('');
+    
+    document.getElementById('paginationStart').textContent = '1';
+    document.getElementById('paginationEnd').textContent = members.length;
+    document.getElementById('paginationTotal').textContent = members.length;
+  }
+}
+
+function updatePaymentsTable(payments) {
+  const tbody = document.getElementById('paymentsTableBody');
+  
+  if (payments.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="5" class="no-members">No Payments Found.</td></tr>';
+    document.getElementById('paymentsPaginationStart').textContent = '0';
+    document.getElementById('paymentsPaginationEnd').textContent = '0';
+    document.getElementById('paymentsPaginationTotal').textContent = '0';
+  } else {
+    tbody.innerHTML = payments.map(payment => `
+      <tr>
+        <td>${payment.paidDate}</td>
+        <td>${payment.chequeNumber}</td>
+        <td>${payment.chequeAmount}</td>
+        <td>${payment.paid}</td>
+        <td>${payment.hours}</td>
+      </tr>
+    `).join('');
+    
+    document.getElementById('paymentsPaginationStart').textContent = '1';
+    document.getElementById('paymentsPaginationEnd').textContent = payments.length;
+    document.getElementById('paymentsPaginationTotal').textContent = payments.length;
+  }
+}
+
+function updateLayoffsTable(layoffs) {
+  const tbody = document.getElementById('layoffsTableBody');
+  
+  if (layoffs.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="3" class="no-members">No Layoffs Found.</td></tr>';
+    document.getElementById('layoffsPaginationStart').textContent = '0';
+    document.getElementById('layoffsPaginationEnd').textContent = '0';
+    document.getElementById('layoffsPaginationTotal').textContent = '0';
+  } else {
+    tbody.innerHTML = layoffs.map(layoff => `
+      <tr>
+        <td>${layoff.member}</td>
+        <td>${layoff.startDate}</td>
+        <td>${layoff.endDate}</td>
+      </tr>
+    `).join('');
+    
+    document.getElementById('layoffsPaginationStart').textContent = '1';
+    document.getElementById('layoffsPaginationEnd').textContent = layoffs.length;
+    document.getElementById('layoffsPaginationTotal').textContent = layoffs.length;
+  }
+}
+
+function updateJobSitesTable(jobSites) {
+  const tbody = document.getElementById('jobSitesTableBody');
+  
+  if (jobSites.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="8" class="no-members">No Job Sites Found.</td></tr>';
+    document.getElementById('jobSitesPaginationStart').textContent = '0';
+    document.getElementById('jobSitesPaginationEnd').textContent = '0';
+    document.getElementById('jobSitesPaginationTotal').textContent = '0';
+  } else {
+    tbody.innerHTML = jobSites.map((jobSite, index) => `
+      <tr>
+        <td>${jobSite.area}</td>
+        <td>${jobSite.location}</td>
+        <td>${jobSite.city}</td>
+        <td>
+          <div style="margin-bottom: 4px;">
+            <span style="background: #adb5bd; color: #000000; padding: 2px 6px; border-radius: 10px; font-size: 10px; margin-right: 4px;">PHN</span>
+            ${jobSite.siteContact.includes('NO PHONE') ? 
+              jobSite.siteContact.replace('PHN ', '') : 
+              `<span style="cursor: pointer; text-decoration: underline; color: #1f6feb;" onclick="openPhone('${jobSite.siteContact.replace(/[^\d]/g, '')}')">${jobSite.siteContact.replace('PHN ', '')}</span>`
+            }
+          </div>
+          <div>
+            <span style="background: #adb5bd; color: #000000; padding: 2px 6px; border-radius: 10px; font-size: 10px; margin-right: 4px;">EMAIL</span>
+            ${jobSite.siteEmail.includes('NO SITE EMAIL') ? 
+              jobSite.siteEmail : 
+              `<span style="cursor: pointer; text-decoration: underline; color: #1f6feb;" onclick="openEmail('${jobSite.siteEmail}')">${jobSite.siteEmail}</span>`
+            }
+          </div>
+        </td>
+        <td>${jobSite.foreperson || ''}</td>
+        <td>${jobSite.reportTo}</td>
+        <td>
+          ${jobSite.active ? '<span style="color: #22c55e; font-size: 16px;">✓</span>' : '<span style="color: #ef4444; font-size: 16px;">✗</span>'}
+        </td>
+        <td>
+          <button class="action-btn edit-btn" onclick="editJobSite(${index})" title="Edit Job Site">✏️</button>
+          <button class="action-btn delete-btn" onclick="deleteJobSite(${index})" title="Delete Job Site">🗑️</button>
+        </td>
+      </tr>
+    `).join('');
+    
+    document.getElementById('jobSitesPaginationStart').textContent = '1';
+    document.getElementById('jobSitesPaginationEnd').textContent = jobSites.length;
+    document.getElementById('jobSitesPaginationTotal').textContent = jobSites.length;
+  }
+}
+
+function closeDetail() {
+  if (confirm('Are you sure you want to close this employer detail?')) {
+    window.location.href = 'employers-list.html';
+  }
+}
+
+// Contact interaction functions
+function openPhone(phoneNumber) {
+  // Remove any non-digit characters and ensure it starts with the country code if needed
+  const cleanNumber = phoneNumber.replace(/[^\d]/g, '');
+  
+  // Try to open the phone app
+  const phoneLink = `tel:${cleanNumber}`;
+  window.open(phoneLink, '_self');
+}
+
+function openFax(faxNumber) {
+  const cleanNumber = faxNumber.replace(/[^\d]/g, '');
+  
+  // Create a modal for fax app selection
+  const modal = document.createElement('div');
+  modal.style.cssText = `
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+  `;
+  
+  const modalContent = document.createElement('div');
+  modalContent.style.cssText = `
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    padding: 30px;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+  `;
+  
+  modalContent.innerHTML = `
+    <h3 style="color: #000000; margin-bottom: 20px; font-weight: bold;">📠 Send Fax to ${cleanNumber}</h3>
+    <p style="color: #6c757d; margin-bottom: 25px;">Choose how you'd like to send the fax:</p>
+    
+    <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 25px;">
+      <button onclick="tryFaxProtocol('${cleanNumber}'); closeFaxModal();" style="
+        background: #e9ecef;
+        color: #000000;
+        border: 1px solid #adb5bd;
+        border-radius: 8px;
+        padding: 12px 20px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background 0.2s;
+      " onmouseover="this.style.background='#adb5bd'" onmouseout="this.style.background='#e9ecef'">
+        📱 Try Default Fax App
+      </button>
+      
+      <button onclick="copyFaxNumber('${cleanNumber}'); closeFaxModal();" style="
+        background: #e9ecef;
+        color: #000000;
+        border: 1px solid #adb5bd;
+        border-radius: 8px;
+        padding: 12px 20px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background 0.2s;
+      " onmouseover="this.style.background='#adb5bd'" onmouseout="this.style.background='#e9ecef'">
+        📋 Copy Number to Clipboard
+      </button>
+      
+      <button onclick="openFaxInstructions('${cleanNumber}'); closeFaxModal();" style="
+        background: #e9ecef;
+        color: #000000;
+        border: 1px solid #adb5bd;
+        border-radius: 8px;
+        padding: 12px 20px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background 0.2s;
+      " onmouseover="this.style.background='#adb5bd'" onmouseout="this.style.background='#e9ecef'">
+        📖 Show Instructions
+      </button>
+    </div>
+    
+    <button onclick="closeFaxModal();" style="
+      background: #e53e3e;
+      color: #000000;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 20px;
+      cursor: pointer;
+      font-weight: bold;
+    ">Cancel</button>
+  `;
+  
+  modal.appendChild(modalContent);
+  document.body.appendChild(modal);
+  
+  // Close modal when clicking outside
+  modal.onclick = function(e) {
+    if (e.target === modal) {
+      closeFaxModal();
+    }
+  };
+  
+  // Store modal reference for closing
+  window.currentFaxModal = modal;
+}
+
+function tryFaxProtocol(faxNumber) {
+  const cleanNumber = faxNumber.replace(/[^\d]/g, '');
+  
+  // Try different fax protocols
+  const faxProtocols = [
+    `fax:${cleanNumber}`,
+    `tel:${cleanNumber}`,
+    `sip:${cleanNumber}@fax`,
+  ];
+  
+  let protocolWorked = false;
+  
+  for (const protocol of faxProtocols) {
+    try {
+      window.open(protocol, '_blank');
+      protocolWorked = true;
+      break;
+    } catch (e) {
+      continue;
+    }
+  }
+  
+  if (!protocolWorked) {
+    // If no protocol worked, show instructions
+    openFaxInstructions(faxNumber);
+  }
+}
+
+function copyFaxNumber(faxNumber) {
+  const cleanNumber = faxNumber.replace(/[^\d]/g, '');
+  
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(cleanNumber).then(() => {
+      showNotification(`📋 Fax number ${cleanNumber} copied to clipboard!`);
+    }).catch(() => {
+      showNotification('❌ Could not copy to clipboard');
+    });
+  } else {
+    // Fallback for older browsers
+    const textArea = document.createElement('textarea');
+    textArea.value = cleanNumber;
+    document.body.appendChild(textArea);
+    textArea.select();
+    document.execCommand('copy');
+    document.body.removeChild(textArea);
+    showNotification(`📋 Fax number ${cleanNumber} copied to clipboard!`);
+  }
+}
+
+function openFaxInstructions(faxNumber) {
+  const cleanNumber = faxNumber.replace(/[^\d]/g, '');
+  
+  alert(`📠 Fax Instructions for ${cleanNumber}:\n\n` +
+        `1. Open your preferred fax application\n` +
+        `2. Enter the fax number: ${cleanNumber}\n` +
+        `3. Attach your document\n` +
+        `4. Send the fax\n\n` +
+        `Common fax apps:\n` +
+        `• Windows Fax and Scan\n` +
+        `• Adobe Acrobat\n` +
+        `• Online fax services\n` +
+        `• Mobile fax apps`);
+}
+
+function closeFaxModal() {
+  if (window.currentFaxModal) {
+    document.body.removeChild(window.currentFaxModal);
+    window.currentFaxModal = null;
+  }
+}
+
+function showNotification(message) {
+  // Create a simple notification
+  const notification = document.createElement('div');
+  notification.style.cssText = `
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #e9ecef;
+    color: #000000;
+    padding: 12px 20px;
+    border-radius: 8px;
+    border: 1px solid #adb5bd;
+    z-index: 10001;
+    font-weight: bold;
+  `;
+  notification.textContent = message;
+  
+  document.body.appendChild(notification);
+  
+  // Remove after 3 seconds
+  setTimeout(() => {
+    if (document.body.contains(notification)) {
+      document.body.removeChild(notification);
+    }
+  }, 3000);
+}
+
+function openEmail(emailAddress) {
+  // Open the default email client
+  const emailLink = `mailto:${emailAddress}`;
+  window.open(emailLink, '_self');
+}
+
+function openWebsite(website) {
+  // Open the website in a new tab
+  window.open(website, '_blank');
+}
+
+// Tab switching functionality
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    // Remove active class from all tabs and content
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    
+    // Add active class to clicked tab
+    tab.classList.add('active');
+    
+    // Show corresponding content
+    const tabId = tab.dataset.tab;
+    const content = document.getElementById(tabId);
+    if (content) {
+      content.classList.add('active');
+    }
+  });
+});
+
+// Member search functionality
+document.getElementById('memberSearch').addEventListener('input', function() {
+  const searchTerm = this.value.toLowerCase();
+  const rows = document.querySelectorAll('#membersTableBody tr');
+  
+  rows.forEach(row => {
+    const memberName = row.cells[1] ? row.cells[1].textContent.toLowerCase() : '';
+    if (memberName.includes(searchTerm) || searchTerm === '') {
+      row.style.display = 'table-row';
+    } else {
+      row.style.display = 'none';
+    }
+  });
+});
+
+// Payment search functionality
+document.getElementById('paymentSearch').addEventListener('input', function() {
+  const searchTerm = this.value.toLowerCase();
+  const rows = document.querySelectorAll('#paymentsTableBody tr');
+  
+  rows.forEach(row => {
+    const chequeNumber = row.cells[1] ? row.cells[1].textContent.toLowerCase() : '';
+    const chequeAmount = row.cells[2] ? row.cells[2].textContent.toLowerCase() : '';
+    if (chequeNumber.includes(searchTerm) || chequeAmount.includes(searchTerm) || searchTerm === '') {
+      row.style.display = 'table-row';
+    } else {
+      row.style.display = 'none';
+    }
+  });
+});
+
+// Year dropdown functionality
+document.getElementById('yearDropdown').addEventListener('change', function() {
+  const selectedYear = this.value;
+  const urlParams = new URLSearchParams(window.location.search);
+  const employerId = urlParams.get('id') || '404-metal';
+  const employer = employerData[employerId] || employerData['404-metal'];
+  
+  // Filter payments by year
+  const filteredPayments = employer.payments.filter(payment => 
+    payment.paidDate.startsWith(selectedYear)
+  );
+  
+  updatePaymentsTable(filteredPayments);
+});
+
+// Layoff search functionality
+document.getElementById('layoffSearch').addEventListener('input', function() {
+  const searchTerm = this.value.toLowerCase();
+  const rows = document.querySelectorAll('#layoffsTableBody tr');
+  
+  rows.forEach(row => {
+    const memberName = row.cells[0] ? row.cells[0].textContent.toLowerCase() : '';
+    if (memberName.includes(searchTerm) || searchTerm === '') {
+      row.style.display = 'table-row';
+    } else {
+      row.style.display = 'none';
+    }
+  });
+});
+
+// Layoff year dropdown functionality
+document.getElementById('layoffYearDropdown').addEventListener('change', function() {
+  const selectedYear = this.value;
+  const urlParams = new URLSearchParams(window.location.search);
+  const employerId = urlParams.get('id') || '404-metal';
+  const employer = employerData[employerId] || employerData['404-metal'];
+  
+  // Filter layoffs by year
+  const filteredLayoffs = employer.layoffs.filter(layoff => 
+    layoff.startDate.startsWith(selectedYear) || layoff.endDate.startsWith(selectedYear)
+  );
+  
+  updateLayoffsTable(filteredLayoffs);
+});
+
+// Job site search functionality
+document.getElementById('jobSiteSearch').addEventListener('input', function() {
+  const searchTerm = this.value.toLowerCase();
+  const rows = document.querySelectorAll('#jobSitesTableBody tr');
+  
+  rows.forEach(row => {
+    const area = row.cells[0] ? row.cells[0].textContent.toLowerCase() : '';
+    const location = row.cells[1] ? row.cells[1].textContent.toLowerCase() : '';
+    const city = row.cells[2] ? row.cells[2].textContent.toLowerCase() : '';
+    if (area.includes(searchTerm) || location.includes(searchTerm) || city.includes(searchTerm) || searchTerm === '') {
+      row.style.display = 'table-row';
+    } else {
+      row.style.display = 'none';
+    }
+  });
+});
+
+// Add Job Site button functionality
+function addJobSite() {
+  document.getElementById('jobSiteModal').style.display = 'flex';
+  // Clear form
+  document.getElementById('jobSiteForm').reset();
+  document.getElementById('newActive').checked = true;
+}
+
+// Close modal functionality
+function closeJobSiteModal() {
+  document.getElementById('jobSiteModal').style.display = 'none';
+}
+
+// Close modal when clicking outside of it
+document.getElementById('jobSiteModal').addEventListener('click', function(e) {
+  if (e.target === this) {
+    closeJobSiteModal();
+  }
+});
+
+// Close modal with Escape key
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    if (document.getElementById('jobSiteModal').style.display === 'flex') {
+      closeJobSiteModal();
+    } else if (document.getElementById('editJobSiteModal').style.display === 'flex') {
+      closeEditJobSiteModal();
+    }
+  }
+});
+
+// Handle form submission
+document.getElementById('jobSiteForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  // Get form data
+  const formData = {
+    area: document.getElementById('newArea').value.toUpperCase(),
+    location: document.getElementById('newLocation').value.toUpperCase(),
+    city: document.getElementById('newCity').value.toUpperCase(),
+    siteContact: document.getElementById('newSiteContact').value ? `PHN ${document.getElementById('newSiteContact').value}` : 'NO PHONE',
+    siteEmail: document.getElementById('newSiteEmail').value || 'NO SITE EMAIL',
+    foreperson: document.getElementById('newForeperson').value.toUpperCase(),
+    reportTo: document.getElementById('newReportTo').value.toUpperCase(),
+    active: document.getElementById('newActive').checked
+  };
+  
+  // Get current employer
+  const urlParams = new URLSearchParams(window.location.search);
+  const employerId = urlParams.get('id') || '404-metal';
+  const employer = employerData[employerId] || employerData['404-metal'];
+  
+  // Add new job site to employer data
+  employer.jobSites.push(formData);
+  
+  // Update the table
+  updateJobSitesTable(employer.jobSites);
+  
+  // Close modal
+  closeJobSiteModal();
+  
+  // Show success message
+  alert('Job site added successfully!');
+});
+
+// Edit Job Site functionality
+function editJobSite(index) {
+  // Get current employer
+  const urlParams = new URLSearchParams(window.location.search);
+  const employerId = urlParams.get('id') || '404-metal';
+  const employer = employerData[employerId] || employerData['404-metal'];
+  const jobSite = employer.jobSites[index];
+  
+  // Populate edit form
+  document.getElementById('editJobSiteIndex').value = index;
+  document.getElementById('editArea').value = jobSite.area;
+  document.getElementById('editLocation').value = jobSite.location;
+  document.getElementById('editCity').value = jobSite.city;
+  document.getElementById('editSiteContact').value = jobSite.siteContact.replace('PHN ', '');
+  document.getElementById('editSiteEmail').value = jobSite.siteEmail;
+  document.getElementById('editForeperson').value = jobSite.foreperson || '';
+  document.getElementById('editReportTo').value = jobSite.reportTo;
+  document.getElementById('editActive').checked = jobSite.active;
+  
+  // Show edit modal
+  document.getElementById('editJobSiteModal').style.display = 'flex';
+}
+
+// Close edit modal functionality
+function closeEditJobSiteModal() {
+  document.getElementById('editJobSiteModal').style.display = 'none';
+}
+
+// Close edit modal when clicking outside of it
+document.getElementById('editJobSiteModal').addEventListener('click', function(e) {
+  if (e.target === this) {
+    closeEditJobSiteModal();
+  }
+});
+
+// Handle edit form submission
+document.getElementById('editJobSiteForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  // Get form data
+  const index = parseInt(document.getElementById('editJobSiteIndex').value);
+  const formData = {
+    area: document.getElementById('editArea').value.toUpperCase(),
+    location: document.getElementById('editLocation').value.toUpperCase(),
+    city: document.getElementById('editCity').value.toUpperCase(),
+    siteContact: document.getElementById('editSiteContact').value ? `PHN ${document.getElementById('editSiteContact').value}` : 'NO PHONE',
+    siteEmail: document.getElementById('editSiteEmail').value || 'NO SITE EMAIL',
+    foreperson: document.getElementById('editForeperson').value.toUpperCase(),
+    reportTo: document.getElementById('editReportTo').value.toUpperCase(),
+    active: document.getElementById('editActive').checked
+  };
+  
+  // Get current employer
+  const urlParams = new URLSearchParams(window.location.search);
+  const employerId = urlParams.get('id') || '404-metal';
+  const employer = employerData[employerId] || employerData['404-metal'];
+  
+  // Update job site in employer data
+  employer.jobSites[index] = formData;
+  
+  // Update the table
+  updateJobSitesTable(employer.jobSites);
+  
+  // Close modal
+  closeEditJobSiteModal();
+  
+  // Show success message
+  alert('Job site updated successfully!');
+});
+
+// Delete Job Site functionality
+function deleteJobSite(index) {
+  // Get current employer
+  const urlParams = new URLSearchParams(window.location.search);
+  const employerId = urlParams.get('id') || '404-metal';
+  const employer = employerData[employerId] || employerData['404-metal'];
+  const jobSite = employer.jobSites[index];
+  
+  // Confirm deletion
+  const confirmMessage = `Are you sure you want to delete the job site:\n\n${jobSite.area} - ${jobSite.location}, ${jobSite.city}?`;
+  
+  if (confirm(confirmMessage)) {
+    // Remove job site from employer data
+    employer.jobSites.splice(index, 1);
+    
+    // Update the table
+    updateJobSitesTable(employer.jobSites);
+    
+    // Show success message
+    alert('Job site deleted successfully!');
+  }
+}
+
+// Job site active filter
+document.getElementById('jobSiteActive').addEventListener('change', function() {
+  const showActiveOnly = this.checked;
+  const rows = document.querySelectorAll('#jobSitesTableBody tr');
+  
+  rows.forEach(row => {
+    const activeCell = row.cells[6];
+    if (activeCell) {
+      const isActive = activeCell.innerHTML.includes('✓');
+      if (showActiveOnly && !isActive) {
+        row.style.display = 'none';
+      } else {
+        row.style.display = 'table-row';
+      }
+    }
+  });
+});
+
+// Initialize page
+document.addEventListener('DOMContentLoaded', function() {
+  // Get employer ID from URL parameters or default
+  const urlParams = new URLSearchParams(window.location.search);
+  const employerId = urlParams.get('id') || '404-metal';
+  
+  // Load employer data
+  loadEmployerData(employerId);
+  
+  // Update page title
+  document.title = `${employerData[employerId]?.name || 'Employer Detail'} • Union Portal`;
+});
+</script>
 <script src="assets/app.js"></script>
 </body></html>

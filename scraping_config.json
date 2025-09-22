@@ -1,0 +1,75 @@
+{
+  "business_directories": {
+    "yellow_pages_ca": {
+      "base_url": "https://www.yellowpages.ca/search/si/1/{category}/{location}",
+      "categories": [
+        "construction",
+        "electrical contractors", 
+        "plumbing",
+        "roofing",
+        "sheet metal",
+        "HVAC",
+        "general contractors"
+      ],
+      "locations": [
+        "Toronto ON",
+        "Mississauga ON", 
+        "Brampton ON",
+        "Hamilton ON",
+        "Ottawa ON",
+        "London ON",
+        "Kitchener ON",
+        "Windsor ON",
+        "Markham ON",
+        "Vaughan ON"
+      ]
+    },
+    "yelp_ca": {
+      "base_url": "https://www.yelp.ca/search?find_desc={category}&find_loc={location}",
+      "categories": [
+        "construction companies",
+        "electrical contractors",
+        "plumbing companies", 
+        "roofing companies",
+        "sheet metal contractors",
+        "HVAC contractors"
+      ],
+      "locations": [
+        "Toronto",
+        "Mississauga",
+        "Brampton", 
+        "Hamilton",
+        "Ottawa",
+        "London"
+      ]
+    }
+  },
+  "google_searches": {
+    "search_terms": [
+      "construction companies",
+      "electrical contractors",
+      "plumbing contractors",
+      "roofing companies",
+      "sheet metal contractors",
+      "HVAC contractors",
+      "general contractors"
+    ],
+    "locations": [
+      "Toronto Ontario",
+      "Mississauga Ontario",
+      "Brampton Ontario",
+      "Hamilton Ontario",
+      "Ottawa Ontario"
+    ]
+  },
+  "scraping_settings": {
+    "delay_between_requests": 2,
+    "max_pages_per_source": 5,
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36",
+    "timeout": 10
+  },
+  "output_formats": [
+    "json",
+    "csv"
+  ]
+}
